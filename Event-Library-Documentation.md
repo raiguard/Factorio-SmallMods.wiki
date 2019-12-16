@@ -7,7 +7,7 @@ Factorio's mod API only allows you to register _one_ handler to a given event. T
 To adapt existing mods to use the library, simply replace all instances of `script.on_event` with `event.register`, and everything should work. Then you can explore using the other features of the library.
 
 ## Function documentation
-### event.register(id, handler[, [options](#Options-table)])
+### event.register(id, handler[, [options](#Conditional-Events)])
 Registers the handler for the given event(s).
 #### Parameters
 - id :: [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), or array of [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): The event ID(s) to invoke the handler on.
@@ -29,7 +29,7 @@ event.register(defines.events.on_built_entity, player_built_entity, 'player_buil
 event.register(event1, handler1).register(event2, handler2)
 ```
 
-### event.deregister(id, handler[, [options](#Options-table)])
+### event.deregister(id, handler[, [options](#Conditional-Events)])
 Deregisters the handler from the given event(s). Only useful for conditional events.
 #### Parameters
 - id :: [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), or array of [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): The event ID(s) to deregister the handler from.
@@ -117,4 +117,17 @@ Checks to see if the given conditional event is registered or not.
 if event.is_registered('player_built_entity') then game.print('someone registered that event!') end
 ```
 
-## Options table
+## Conditional Events
+Most of the time, you will register event handlers in the root scope of the mod. However, there may be occasions when you will want to register an event only at specific times, and deregister it when no longer needed. These are called _Conditional Events_, and while useful, they are normally fairly painful to work with.
+
+The reason is because when registering events conditionally, you must manually re-register the ones that need to be when you save and reload the game. If you don't re-register every event handler that was active when you saved the game on load, that will cause a desync and the mod won't work correctly.
+
+To help alleviate this pain, the event library includes some extra options that you can use with conditional events. Hence, the _options_ table:
+
+**Options table**  
+This table has three potential members:
+- name :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): A unique name for the handler you're assigning to an event. 
+- player_index :: [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int): The player index for whom this conditional event is being registered. Use this when the conditional event applies to a specific player, rather than everyone/everything at once. Requires `name` to also be defined.
+- gui_filters :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html), or array of [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html): GUI event filters. Only usable on GUI events (excluding _on_gui_opened_ and _on_gui_closed_).
+
+When registering an event conditionally, provide the `name` option in the table. Then, create an event handler for the `on_load` event and 
