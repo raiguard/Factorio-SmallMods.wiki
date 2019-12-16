@@ -50,6 +50,7 @@ event.deregister(event1, handler1, options1).register(event2, handler2, options2
 ```
 
 ### event.raise(id, table)
+Raises an event as if it was actually called. Literally just a tie-in for script.raise_event, so it behaves identically.
 #### Parameters
 - id :: [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): ID of the event to raise.
 - table :: [table](https://lua-api.factorio.com/latest/Builtin-Types.html#table): Table with extra data. This table will be passed to the event handlers.
