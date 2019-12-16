@@ -1,3 +1,5 @@
+_WORK IN PROGRESS_
+
 Use the event library by copying it into your mod and requiring it: `local event = require('lualib/event')`.
 
 **IMPORTANT:** Do not use `script.on_event` when using this library! Pass absolutely all events through the library!
