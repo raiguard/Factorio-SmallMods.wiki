@@ -7,7 +7,7 @@ Factorio's mod API only allows you to register _one_ handler to a given event. T
 To adapt existing mods to use the library, simply replace all instances of `script.on_event` with `event.register`, and everything should work. Then you can explore using the other features of the library.
 
 ## Function documentation
-### event.register(id, handler[, [options](#options)])
+### event.register(id, handler[, [options](#Options)])
 Registers the handler for the given event(s).
 #### Parameters
 - id :: [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), or array of [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): The event ID(s) to invoke the handler on.
