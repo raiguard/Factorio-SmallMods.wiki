@@ -1,3 +1,3 @@
-Welcome to the SmallFactorioMods wiki!
-
-[Event Library Documentation](Event-Library-Documentation)
+**RaiLuaLib Module documentation**
+- [Event](Event-Module-Documentation)
+- [GUI](GUI-Module-Documentation)
