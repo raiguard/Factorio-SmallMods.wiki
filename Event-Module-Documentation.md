@@ -25,10 +25,12 @@ Registers the handler for the given event(s).
 event.register(defines.events.on_tick, function(e) game.print(game.tick) end)
 -- Register something for Nth tick using negative numbers:
 event.register(-10, function(e) game.print('Every 10 ticks') end)
+-- Alternatively, use the bootstrap event shortcut
+event.on_nth_tick(5, function(e) game.print('Every 5 ticks') end)
 -- Conditionally register an event for all players
-event.register(defines.events.on_built_entity, function(e) game.print('You built something!') end, 'print_when_built')
+event.on_built_entity(function(e) game.print('Something was built!') end, {name='print_when_built'})
 -- Conditionally register an event for a specific player
-event.register(defines.events.on_built_entity, player_built_entity, 'player_built_entity', player_index)
+event.on_built_entity(player_built_entity, {name='player_built_entity', player_index=player_index})
 -- Function call chaining
 event.register(event1, handler1).register(event2, handler2)
 ```
@@ -122,24 +124,27 @@ event.load_conditional_handlers{print_when_buiilt=print_when_built_handler, play
 event.load_conditional_handlers(handlers1).load_conditional_handlers(handlers2)
 ```
 
-### event.is_registered(name)
+### event.is_registered(name[, player_index])
 Checks to see if the given conditional event is registered or not.
 #### Parameters
 - name :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): The name of the conditional event to check.
+- player_index :: [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int) (optional): If provided, the function will check to see if this specific player is registered to the event.
 #### Returns
 - is_registered :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): Whether or not the conditional event is registered.
 #### Usage
 ```
 -- Check if a conditional event is registered
-if event.is_registered('player_built_entity') then game.print('someone registered that event!') end
+if event.is_registered('print_when_built') then game.print('someone registered that event!') end
+-- check if a conditional event is registered to a specific player
+if event.is_registered('player_built_entity', e.player_index) then game.print(game.get_player(e.player_index).name..' registered the event!') end)
 ```
 
 ## Options table
-Several of the above functions have an `options` table as an optional parameter. The table can have any of the following members:
+The _event.register_ function has an `options` table as an optional parameter. The table can have any of the following members:
 - name :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): Unique name that will be used to identify this conditional event. See Conditional Events.
-- player_index :: [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int): Index of the player to whom this event is being registered, if any. See Conditional Events.
+- player_index :: [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int): Index of the player to whom this conditional event is being registered, if any. See Conditional Events.
 - gui_filters :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html), or array of [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html): GUI filters. See GUI Filters.
-- skip_validation :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): If false, validation of userdata will be skipped when the event is raised. This saves on performance, but doesn't protect against crashes relating to invalid userdata!
+- skip_validation :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): If true, validation of userdata will be skipped when the event is raised. This saves on performance, but doesn't protect against crashes relating to invalid userdata!
 - force_crc :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): Forces a gamestate CRC check when the event is raised, to aid with testing for desyncs.
 
 ## Conditional Events
