@@ -1,3 +1,5 @@
+_THE EVENT MODULE IS UNDERGOING A REFACTOR TO FIX SOME ISSUES. DO NOT USE RIGHT NOW!_
+
 Use the event module by copying it into your mod and requiring it: `local event = require('lualib/event')`.
 
 **IMPORTANT:** Do not use `script.on_event` when using this module! Pass absolutely all events through the module!
@@ -42,22 +44,23 @@ event.on_init(function() global.players = {} end)
 event.on_gui_click(function(e) game.print('clicked!') end, {gui_filters='my_button'})
 ```
 
-### event.deregister(id, handler[, [options](#Options-table)])
+### event.deregister(id, handler[, name, player_index])
 Deregisters the handler from the given event(s). Only useful for conditional events.
 #### Parameters
 - id :: [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), or array of [defines.events](https://lua-api.factorio.com/latest/defines.html#defines.events), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): The event ID(s) to deregister the handler from.
 - handler :: function: The handler to deregister.
-- options :: [table](https://lua-api.factorio.com/latest/Builtin-Types.html#table) (optional): Additional options.
+- name :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string) (optional): The name of the conditional event you're deregistering.
+- player_index :: [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int) (optional): The player index that you're deregistering this conditional event from.
 #### Returns
 - event :: event: An instance of the module to allow for function call chaining.
 #### Usage
 ```
 -- Deregister a conditional event from all players.
-event.deregister(defines.events.on_built_entity, print_when_built, {name='print_when_built'})
+event.deregister(defines.events.on_built_entity, print_when_built, 'print_when_built')
 -- Deregister a conditional event from a specific player.
-event.deregister(defines.events.on_built_entity, player_built_entity, {name='player_built_entity', player_index=player_index})
+event.deregister(defines.events.on_built_entity, player_built_entity, 'player_built_entity', player_index)
 -- Function call chaining
-event.deregister(event1, handler1, options1).register(event2, handler2, options2)
+event.deregister(event1, handler1, con_name1, player_index1).register(event2, handler2, con_name2, player_index2)
 ```
 
 ### event.raise(id, table)
@@ -136,8 +139,8 @@ Several of the above functions have an `options` table as an optional parameter.
 - name :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string): Unique name that will be used to identify this conditional event. See Conditional Events.
 - player_index :: [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int): Index of the player to whom this event is being registered, if any. See Conditional Events.
 - gui_filters :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html), or array of [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html): GUI filters. See GUI Filters.
-- skip_validation :: [boolean][https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): If false, validation of userdata will be skipped when the event is raised. This saves on performance, but doesn't protect against crashes relating to invalid userdata!
-- force_crc :: [boolean][https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): Forces a gamestate CRC check when the event is raised, to aid with testing for desyncs.
+- skip_validation :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): If false, validation of userdata will be skipped when the event is raised. This saves on performance, but doesn't protect against crashes relating to invalid userdata!
+- force_crc :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): Forces a gamestate CRC check when the event is raised, to aid with testing for desyncs.
 
 ## Conditional Events
 To use the module's conditional event handling, pass the `name` parameter in the `options` table when registering. This `name` must be a unique string identifier for this specific event. Also pass this parameter when deregistering the event.
@@ -159,4 +162,4 @@ This module includes GUI event filtering. To use the filters, use the `gui_filte
 - An [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int) corresponding to an element's index
 - A [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html) itself
 
-You can simply include one of these as the option, or an array of any combination of these. When using a string, you can provide either the entire name or a portion of the name of the element you want to track. For example, if I wanted to register an on_click for a variable amount of buttons, I could use a common prefix that those buttons all have as the GUI filter.
+The value of `gui_filters` can be one of these three things, or an array of any combination of these. Since GUIs elements are unique to each player, use the element's index or the element itself _only_ when registering the event to a specific player. The GUI filters will be stored individually for each player. If a `player_index` is not present in the options table, the filters will be checked for all players, so only an element's name can be used in that case.
