@@ -74,5 +74,94 @@ Now let's look at the same example using a GUI template:
 
 You tell me which one is easier to read, and easier to mess with?
 
-### The format
-A GUI template consists of a bunch of nested tables.
+### Template formatting
+A GUI template consists of a bunch of nested tables. Each table takes on the format of the LuaGuiElement you are creating, and must have all of the required fields for that element:
+```
+{type='sprite-button', style='tool_button', sprite='utility/trash'}
+```
+This code would be a valid template as-is. However, just adding a single sprite button to the root GUI is... not very useful. Thus, the `children` table:
+```
+{type='frame', style='dialog_frame', children={
+  {type='sprite-button', style='tool_button', sprite='utility/trash'}
+}}
+```
+The GUI module will add all templates contained in the `children` table as children of that element. Each child can have a children table of its own, and tables are recursively navigated to produce the output.
+
+#### Element templates
+There may be times when you have certain elements that you use a _lot_ in several places. For example, a common element used in lots of places may be a close button:
+```
+{type='sprite-button', style='close_button', sprite='utility/close_white', hovered_sprite='utility/close_black', clicked_sprite='utility/close_black'}
+```
+There are a lot of parameters here that we would have to copy/paste everywhere we want to use the button. This is where element templates come in. You can replace all of the above code with this:
+```
+{template='close_button'}
+```
+To add an element template to be usable like this, use the `gui.add_templates()` function in the root of your script file. To reproduce the above example, do this:
+```
+gui.add_templates{
+  close_button = {type='sprite-button', style='close_button', sprite='utility/close_white', hovered_sprite='utility/close_black', clicked_sprite='utility/close_black'}
+}
+```
+You can access subtables within the module's template registry by using `.`:
+```
+gui.add_templates{
+  buttons = {
+    close = {type='sprite-button', style='close_button', sprite='utility/close_white', hovered_sprite='utility/close_black', clicked_sprite='utility/close_black'}
+  }
+}
+
+{template='buttons.close'}
+```
+Alternatively:
+```
+gui.add_templates('buttons', {
+  close = {type='sprite-button', style='close_button', sprite='utility/close_white', hovered_sprite='utility/close_black', clicked_sprite='utility/close_black'}
+})
+
+{template='buttons.close'}
+```
+
+#### Style overrides
+The experienced modder will often define GUI styles in the data stage to manipulate how certain things will look. However, there are times when you wish to modify styles at runtime. These can be done with style overrides:
+```
+{type='sprite-button', style={name='tool_button', padding=4, margin=0}, sprite='utility/trash'}
+```
+The `name` parameter defines what data stage style it will use, and is completely optional. The rest of the parameters that you stick in the table will be applied one at a time. The parameters you can use are listed in the LuaStyle documentation.
+
+#### Element modifications
+Similar to style overrides, you can perform runtime modifications on the element itself. These modifications are given in the `mods` subtable:
+```
+{type='sprite-button', style='red_icon_button', sprite='utility/trash', mods={enabled=false}}
+```
+The list of possible functions is listed in the LuaGuiElement documentation.
+
+#### Output table
+The `gui.create()` function will return a table of elements that you can define when creating the template. To save an element to the output table, use the `save_as` parameter:
+```
+{template='close_button', save_as='close_button'}
+```
+(you could even include the `save_as` in the element template if you wished)
+
+This will save the close button to the `close_button` parameter in the output table.
+
+Here is a more complex example:
+```
+local output = gui.create('demo', e.player_index,
+{type='frame', style='dialog_frame', save_as='window', children={
+  {type='flow', direction='horizontal', children={
+    {type='label', style='frame_title', caption='Foo'},
+    {template='pushers.horizontal'},
+    {template='close_button', save_as='close_button'}
+  }}
+}})
+```
+(once again, you could include the save_as in the close_button template if you wished)
+
+`output` will look like this:
+```
+{
+  window = LuaGuiElement,
+  close_button = LuaGuiElement
+}
+```
+Right now you can only put them in the root of the table, but a future update will allow you to create subtables using `.`.
