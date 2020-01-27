@@ -1,7 +1,5 @@
 Use the event module by copying it into your mod and requiring it: `local event = require('lualib/event')`.
 
-**IMPORTANT:** Do not use `script.on_event` when using this module! Pass absolutely all events through the module!
-
 Factorio's mod API only allows you to register _one_ handler to a given event. This module allows you to easily register _multiple_ handlers to a given event, allowing you to compartmentalize your code and avoid giant if/else chains.
 
 To adapt existing mods to use the module, simply replace all instances of `script.on_event` with `event.register`, and everything should work. Then you can explore using the other features of the module.
