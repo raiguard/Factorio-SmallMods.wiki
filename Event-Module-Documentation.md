@@ -1,5 +1,3 @@
-_THE EVENT MODULE IS UNDERGOING A REFACTOR TO FIX SOME ISSUES. DO NOT USE RIGHT NOW!_
-
 Use the event module by copying it into your mod and requiring it: `local event = require('lualib/event')`.
 
 **IMPORTANT:** Do not use `script.on_event` when using this module! Pass absolutely all events through the module!
@@ -146,6 +144,7 @@ The _event.register_ function has an `options` table as an optional parameter. T
 - gui_filters :: [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html), or array of [string](https://lua-api.factorio.com/latest/Builtin-Types.html#string), [int](https://lua-api.factorio.com/latest/Builtin-Types.html#int), [LuaGuiElement](https://lua-api.factorio.com/latest/LuaGuiElement.html): GUI filters. See GUI Filters.
 - skip_validation :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): If true, validation of userdata will be skipped when the event is raised. This saves on performance, but doesn't protect against crashes relating to invalid userdata!
 - force_crc :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): Forces a gamestate CRC check when the event is raised, to aid with testing for desyncs.
+- insert_at_front :: [boolean](https://lua-api.factorio.com/latest/Builtin-Types.html#boolean): Inserts the handler at the front of the list instead of the back, so it will be run first.
 
 ## Conditional Events
 To use the module's conditional event handling, pass the `name` parameter in the `options` table when registering. This `name` must be a unique string identifier for this specific event. Also pass this parameter when deregistering the event.
