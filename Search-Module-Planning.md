@@ -38,6 +38,9 @@ optimised_search = {
 
 This will allow us to only need to iterate much smaller tables - we should never need to search through all 6000 recipes at once. This saves on runtime search speed, but with the tradeoff of making `global` _even larger_ than it already is, worsening autosave performance. Only with real-world testing will we be able to determine the correct balance between serialisation performance and search performance.
 
+### Potential complications (the bloat)
+To make the searching work as ideally as possible, this subtabling would need to not only do the first few characters, but every combination of `n` characters in the string. This will inevitably bloat global to enormous lengths, so I'm not sure if it can be done without murdering save/load performance.
+
 ## Conclusion
 This will be a complicated, convoluted, and messy module. It will probably take several iterations to get it right, similar to how the translation module just achieved its near-final form after four complete rewrites. However, the results will be worth it.
 
