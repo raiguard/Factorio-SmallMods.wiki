@@ -1,1 +1,1 @@
-* [GUI Style guide](../GUI-Style-Guide)
+* [GUI Style guide](./GUI-Style-Guide)
