@@ -33,7 +33,7 @@ Generally there are three kinds of windows:
   - **Must not** have a close button _or_ a dialog row.
   - **Must** be opened using a button in the `mod_gui.button_flow`, or by using a hotkey.
 
-There are not the only kinds of windows that can exist - there are also types that I like to call **compact** windows. These windows do not have any set rules, are are either persistent on the screen or are opened/closed due to some other user action (i.e. when holding a specific item). As is their namesake, they are usually compact and unobtrusive.
+There are not the only kinds of windows that can exist - is also a type that I like to call a **compact** window. These windows do not have any set rules, are are either persistent on the screen or are opened/closed due to some other user action (i.e. when holding a specific item). As is their namesake, they are usually compact and unobtrusive.
 
 ### Titlebar
 
@@ -41,9 +41,41 @@ There are not the only kinds of windows that can exist - there are also types th
 
 > Draggable vs. non-draggable windows.
 
-Each non-compact window **must** have a titlebar. All titlebars include a **title**, and for windows that are meant to be draggable, the titlebar includes a drag handle. **Standard** windows also include a close button. Other frame action buttons may be added to the left of the close button, but should be used sparingly.
+Each non-compact window **must** have a titlebar. All titlebars **must** have a _title_, and for windows that are meant to be draggable, the titlebar **must** include a drag handle. **Standard** windows also include a close button. Other frame action buttons may be added to the left of the close button or to the left of the title, but should be used sparingly.
 
 Titlebars are created using a simple **horizontal flow** with no special edits - the default style is perfect for this case.
+
+#### Definitions
+
+- **Titlebar flow:**
+  - No edits are necessary, titlebars use the default `horizontal_flow` style.
+- **Title text:**
+  - A `label` that uses the `frame_title` style. Common convention is to only capitalize the first word - the rest are lowercase. Never use all caps or all lowercase.
+- **Drag handle (for draggable windows):**
+  - An `empty-widget` set to the `draggable_space_header` style.
+  - `height` set to 24
+  - `horizontally_stretchable` set to `true`
+  - `right_margin` set to `4` if there are one or more frame action buttons (i.e. a close button).
+<details><summary>Ready-made styles</summary>
+<p>
+```lua
+styles.titlebar_drag_handle = {
+  type = "empty_widget_style",
+  parent = "draggable_space",
+  left_margin = 4,
+  right_margin = 4,
+  height = 24,
+  horizontally_stretchable = "on"
+}
+
+styles.dialog_titlebar_drag_handle = {
+  type = "empty_widget_style",
+  parent = "rb_titlebar_drag_handle",
+  right_margin = 0
+}
+```
+</p>
+</details>
 
 - The title text is a `label` using the `frame_title` style. Set `ignored_by_interaction` on this element, so the dragging functionality will work.
 - The "drag handle" is an `empty-widget` element with the `draggable_space_header` style. You will need to apply `horizontally_stretchable` to the element's style, and set the `height` to `24`. If adding a close button or other frame action button, set the `right_margin` to `4`. This element also requires `ignored_by_interaction` to be true, so the dragging functionality will work.
