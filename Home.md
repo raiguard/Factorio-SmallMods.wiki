@@ -1,3 +1,3 @@
-**RaiLuaLib Module documentation**
-- [Event](Event-Module-Documentation)
-- [GUI](GUI-Module-Documentation)
+## Factorio Modding Resources
+
+* [GUI Style guide](../GUI-Style-Guide)
