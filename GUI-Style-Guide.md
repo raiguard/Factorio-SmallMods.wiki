@@ -43,45 +43,65 @@ There are not the only kinds of windows that can exist - is also a type that I l
 
 Each non-compact window **must** have a titlebar. All titlebars **must** have a _title_, and for windows that are meant to be draggable, the titlebar **must** include a drag handle. **Standard** windows also include a close button. Other frame action buttons may be added to the left of the close button or to the left of the title, but should be used sparingly.
 
-Titlebars are created using a simple **horizontal flow** with no special edits - the default style is perfect for this case.
 
-#### Definitions
+If you are creating a **dialog window**, you do not need to create a custom titlebar - you can simply set `caption` and `use_header_filler` on the frame itself, and it'll automatically work.
+
+However, if you are creating a **standard window**, follow these guidelines:
 
 - **Titlebar flow:**
-  - No edits are necessary, titlebars use the default `horizontal_flow` style.
+  - A `horizontal_flow` with the default style.
+  - For draggable windows, set this element's `drag_target` to the window frame.
 - **Title text:**
-  - A `label` that uses the `frame_title` style. Common convention is to only capitalize the first word - the rest are lowercase. Never use all caps or all lowercase.
+  - A `label` that uses the `frame_title` style.
+  - Only capitalize the first word in the title - all other words should be lowercase.
+    - Exceptions can be made for mod names.
+  - Set `ignored_by_interaction` to `true` to facilitate dragging.
 - **Drag handle (for draggable windows):**
   - An `empty-widget` set to the `draggable_space_header` style.
-  - `height` set to 24
-  - `horizontally_stretchable` set to `true`
-  - `right_margin` set to `4` if there are one or more frame action buttons (i.e. a close button).
-<details><summary>Ready-made styles</summary>
-<p>
-```lua
-styles.titlebar_drag_handle = {
-  type = "empty_widget_style",
-  parent = "draggable_space",
-  left_margin = 4,
-  right_margin = 4,
-  height = 24,
-  horizontally_stretchable = "on"
-}
+    - `height` set to 24
+    - `horizontally_stretchable` set to `true`
+    - `right_margin` set to `4`.
+  - Set `ignored_by_interaction` to `true` to facilitate dragging.
+  <details><summary>Ready-made style</summary>
+  <p>
 
-styles.dialog_titlebar_drag_handle = {
-  type = "empty_widget_style",
-  parent = "rb_titlebar_drag_handle",
-  right_margin = 0
-}
-```
-</p>
-</details>
+  ```lua
+  styles.titlebar_drag_handle = {
+    type = "empty_widget_style",
+    parent = "draggable_space",
+    left_margin = 4,
+    right_margin = 4,
+    height = 24,
+    horizontally_stretchable = "on"
+  }
+  ```
 
-- The title text is a `label` using the `frame_title` style. Set `ignored_by_interaction` on this element, so the dragging functionality will work.
-- The "drag handle" is an `empty-widget` element with the `draggable_space_header` style. You will need to apply `horizontally_stretchable` to the element's style, and set the `height` to `24`. If adding a close button or other frame action button, set the `right_margin` to `4`. This element also requires `ignored_by_interaction` to be true, so the dragging functionality will work.
-- Close buttons, or any other frame action buttons you are adding, are created with `sprite-button` using the `frame_action_button` style. The default sprite should be colored (RGB) `227,227,227`, and the hovered and clicked sprites should be colored (RGB) `29,29,29`. Custom frame action sprites should be 26x26 with a 3px padding around the edges, making for a file size of 32x32. As of the time of writing, the base game does not use mipmaps for these icons, but it would probably be a good idea to add them to your own icons just in case.
-- When creating draggable windows, `drag_target` should be set on the **flow element** that comprises the titlebar, not the "drag handle" itself.
-- If your window is not in `screen` or is otherwise non-draggable, **DO NOT** add a drag handle. Instead, use an `empty-widget` with `horizontally_stretchable` enabled.
+  </p>
+  </details>
+- **Pusher (for non-draggable windows):**
+  - An `empty-widget` with `horizontally_stretchable` set to `true`.
+  <details><summary>Ready-made style</summary>
+  <p>
+  
+  ```lua
+  styles.horizontal_pusher = {
+    type = "empty_widget_style",
+    horizontally_stretchable = "on"
+  }
+  ```
+
+  </p>
+  </details>
+- **Frame action buttons:**
+  - A `sprite-button` set to the `frame_action_button` style.
+  - Default sprite:
+    - A 29x29 image with 3px of padding around the edges (32x32 file size).
+    - Colored `rgb(227, 227, 227)`.
+    - Close buttons use `utility/close_white` for this.
+  - Hovered and clicked sprites:
+    - A 29x29 image with 3px of padding around the edges (32x32 file size).
+    - Colored `rgb(29, 29, 29)`.
+    - Close buttons use `utility/close_black` for this.
 
 ### Content frame
 
