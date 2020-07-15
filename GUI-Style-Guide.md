@@ -4,6 +4,8 @@ This style guide is designed to give you an overview of the precepts and specifi
 
 This style guide assumes you know how to create GUIs, assign styles to elements, and edit styles. If you do not know these things, this guide won't be of much use to you.
 
+Throughout this guide, there will be "ready-made styles" provided for your use and convenience. You can copy these style definitions into your own mod's `data.lua` to use them. Additionally, every single one of these ready-made styles has a corresponding style provided by the [Factorio Library](https://github.com/factoriolib/flib) mod, allowing you to use them without any extra code on your part. Simply prefix the style name with `flib_` to use it!
+
 ## Window
 
 ![](./assets/window-types.png)
