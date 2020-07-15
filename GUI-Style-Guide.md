@@ -64,36 +64,40 @@ However, if you are creating a **standard window**, follow these guidelines:
     - `horizontally_stretchable` set to `true`
     - `right_margin` set to `4`.
   - Set `ignored_by_interaction` to `true` to facilitate dragging.
-  <details><summary>Ready-made style</summary>
-  <p>
 
-  ```lua
-  styles.titlebar_drag_handle = {
-    type = "empty_widget_style",
-    parent = "draggable_space",
-    left_margin = 4,
-    right_margin = 4,
-    height = 24,
-    horizontally_stretchable = "on"
-  }
-  ```
+<details><summary>Ready-made style</summary>
+<p>
 
-  </p>
-  </details>
+```lua
+styles.titlebar_drag_handle = {
+  type = "empty_widget_style",
+  parent = "draggable_space",
+  left_margin = 4,
+  right_margin = 4,
+  height = 24,
+  horizontally_stretchable = "on"
+}
+```
+
+</p>
+</details>
+
 - **Pusher (for non-draggable windows):**
   - An `empty-widget` with `horizontally_stretchable` set to `true`.
-  <details><summary>Ready-made style</summary>
-  <p>
-  
-  ```lua
-  styles.horizontal_pusher = {
-    type = "empty_widget_style",
-    horizontally_stretchable = "on"
-  }
-  ```
 
-  </p>
-  </details>
+<details><summary>Ready-made style</summary>
+<p>
+
+```lua
+styles.horizontal_pusher = {
+  type = "empty_widget_style",
+  horizontally_stretchable = "on"
+}
+```
+
+</p>
+</details>
+
 - **Frame action buttons:**
   - A `sprite-button` set to the `frame_action_button` style.
   - Default sprite:
@@ -139,4 +143,45 @@ Toolbars are created using the `subheader_frame` style. There are a few location
 
 - At the top of an `inside_shallow_frame` (no padding)
 - At the top of an `inside_deep_frame` (usually above a tabbed pane)
-- Below the tab row in a tabbed pane. In this case, use a custom style TODO SHOW STYLE
+- Below the tab row in a tabbed pane. This is not yet used in vanilla, but is used in the [new blueprint library mockup](https://factorio.com/blog/post/fff-282). You also need to modify the tabbed pane to have zero padding on the left and right of the content frame. Styles for both the toolbar and the tabbed pane are included below.
+<details><summary>Ready-made styles</summary>
+<p>
+
+```lua
+styles.tabbed_pane_for_subheader_frame = {
+  type = "tabbed_pane_style",
+  parent = "tabbed_pane",
+  tab_content_frame = {
+    type = "frame_style",
+    top_padding = 8,
+    right_padding = 0,
+    bottom_padding = 0,
+    left_padding = 0,
+    graphical_set = tabbed_pane_graphical_set
+  }
+}
+
+styles.subheader_frame_under_tab_row = {
+  type = "frame_style",
+  parent = "subheader_frame",
+  graphical_set = {
+    base = { -- add top transition into subheader center
+      top = {position={42, 0}, size={1, 8}},
+      center = {position={256, 25}, size={1, 1}},
+      bottom = {position={256, 26}, size={1, 8}}
+    },
+    glow = { -- transition from content frame
+      top = {position={93, 0}, size={1, 8}},
+      draw_type = "outer"
+    },
+    shadow = bottom_shadow
+  },
+  -- adding the glow throws off the perception of height,
+  -- so decrease the height by two pixels to correct it
+  top_padding = 1,
+  height = 34
+}
+```
+
+</p>
+</details>
