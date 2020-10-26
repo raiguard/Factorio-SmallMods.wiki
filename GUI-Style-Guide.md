@@ -133,8 +133,6 @@ The dialog row is the row of buttons at the bottom of a dialog window. Generally
 
 The game uses a left-to-right methodology for its navigation. Therefore, the leftmost dialog button is the "back" or "cancel" action, while the rightmost is the "confirm" action. Because dialogs have an actual "confirm" action, changes to the content of the dialog should not be saved until the "confirm" button is clicked and the window closed.
 
-
-
 ## Toolbar
 
 Toolbars are a great place to keep a content pane's "title" as well as tools used in that pane. You can see two examples of toolbars in the Recipe Book screenshot above.
@@ -144,3 +142,17 @@ Toolbars are created using the `subheader_frame` style. There are a few location
 - At the top of an `inside_shallow_frame` (no padding)
 - At the top of an `inside_deep_frame` (usually above a tabbed pane)
 - Below the tab row in a tabbed pane. Use the `subheader_frame_with_top_border` style for the toolbar, and the `tabbed_pane_with_no_side_padding` style for the tabbed pane.
+
+### Footer toolbars
+
+Sometimes it is appropriate to have a toolbar at the bottom instead of or in addition to a toolbar at the top of a content frame. In this case, use the `subfooter_frame` style.
+
+## Slots
+
+Slots are sprite buttons that actually "hold" an item. These are used in inventories, and simply use the `slot` style. Slots are usually kept in a table using the `slot_table` style.
+
+## Slot buttons
+
+Slot buttons are different from slots, in that instead of "holding" an item, they _represent_ an item. These are distinguished by their rounded corners. Slot buttons _must_ be kept in a deep frame with a rubber grid background, with the exception of standalone slot buttons, which are directly in a content frame and use the `slot_button_in_shallow_frame` style.
+
+_TO BE CONTINUED_
