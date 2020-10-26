@@ -153,6 +153,6 @@ Slots are sprite buttons that actually "hold" an item. These are used in invento
 
 ## Slot buttons
 
-Slot buttons are different from slots, in that instead of "holding" an item, they _represent_ an item. These are distinguished by their rounded corners. Slot buttons _must_ be kept in a deep frame with a rubber grid background, with the exception of standalone slot buttons, which are directly in a content frame and use the `slot_button_in_shallow_frame` style.
+Slot buttons are different from slots, in that instead of "holding" an item, they _represent_ an item. These are distinguished by their rounded corners. Slot buttons _must_ be kept in a deep frame with a rubber grid background, using the `slot_button` style, with the exception of standalone slot buttons, which are directly in a content frame and use the `slot_button_in_shallow_frame` style.
 
 _TO BE CONTINUED_
